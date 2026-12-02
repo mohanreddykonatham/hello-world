@@ -1,0 +1,11 @@
+name: Check Playwright Version
+
+on:
+  workflow_dispatch:
+
+jobs:
+  check-version:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check Playwright version
+        run: npx -y playwright --version
