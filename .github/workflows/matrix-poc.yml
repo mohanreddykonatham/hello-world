@@ -1,7 +1,6 @@
 name: POC - Parallel OS & Browser Matrix
 on:
   workflow_dispatch:
-
 jobs:
   parallel-matrix-poc:
     name: ${{ matrix.os }} | ${{ matrix.browser }}
@@ -18,7 +17,6 @@ jobs:
           - os: windows-latest
             browser: ie-mode
             note: "Windows-only legacy IE mode via Edge"
-
     steps:
       - name: Display Parallel Runner Details
         shell: bash
