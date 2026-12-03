@@ -1,1 +1,28 @@
+name: POC - Parallel OS & Browser Matrix
+on:
+  workflow_dispatch:
 
+jobs:
+  parallel-matrix-poc:
+    name: ${{ matrix.os }} | ${{ matrix.browser }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        browser: [chromium, firefox, webkit]
+        include:
+          - os: windows-latest
+            browser: msedge
+            note: "Supported natively on Windows"
+          - os: windows-latest
+            browser: ie-mode
+            note: "Windows-only legacy IE mode via Edge"
+
+    steps:
+      - name: Display Parallel Runner Details
+        shell: bash
+        run: |
+          echo "Running on OS: ${{ matrix.os }}"
+          echo "Target Browser: ${{ matrix.browser }}"
+          echo "Notes: ${{ matrix.note || 'Cross-platform browser' }}"
