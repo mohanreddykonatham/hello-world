@@ -1,0 +1,27 @@
+name: Reusable Hello World Wrapper
+
+on:
+  workflow_call:
+    inputs:
+      caller_name:
+        description: 'Name of the calling repository'
+        required: false
+        default: 'Caller Repo'
+        type: string
+
+jobs:
+  run-hello:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Library Repo (hello-world)
+        uses: actions/checkout@v4
+        with:
+          repository: mohanreddykonatham/hello-world
+          path: hello-lib
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+
+      - name: Execute Hello World Library via Bash Wrapper
+        run: node hello-lib/index.js "${{ inputs.caller_name }}"
