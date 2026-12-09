@@ -1,0 +1,25 @@
+name: Hello-World Library Self-Test
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  unit-test:
+    name: Verify sayHello() Library Functionality
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+      - name: Run Self-Test Assertion
+        run: |
+          OUTPUT=$(node index.js "SelfTest")
+          echo "Captured output: $OUTPUT"
+          if [[ "$OUTPUT" != *"Hello, SelfTest!"* ]]; then
+            echo "Self-test failed!"
+            exit 1
+          fi
+          echo "Self-test PASSED!"
