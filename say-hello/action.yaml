@@ -1,0 +1,20 @@
+name: Say Hello
+description: Runs a bash greeting script
+inputs:
+  caller-name:
+    description: Who called this action
+    required: false
+    default: world
+
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        CALLER_NAME: ${{ inputs.caller-name }}
+        ACTION_PATH: ${{ github.action_path }}
+      run: |
+        ls -al "$ACTION_PATH/hello.sh"
+        chmod +x "$ACTION_PATH/hello.sh"
+        ls -al "$ACTION_PATH/hello.sh"
+        "$ACTION_PATH/hello.sh"
